@@ -86,8 +86,6 @@ process_domain() {
     local domain_id="$1"
     local domain_name="$2"
 
-    echo "Domain: ${domain_name} (id=${domain_id})"
-
     local records
     records=$(api_get "/domains/${domain_id}/dns")
 
@@ -122,6 +120,7 @@ process_domain() {
     fi
 }
 
+
 if [[ "$ALL_DOMAINS" == "true" ]]; then
     domains=$(api_get "/domains")
     while IFS=$'\t' read -r id name; do
@@ -132,6 +131,8 @@ else
         domain_json=$(api_get "/domains/${DOMAIN_ID}")
         name=$(echo "$domain_json" | jq -r '.domain')
     else
+        echo "Starting script"
+        #curl -v -u "${API_TOKEN}:${API_SECRET}" "${BASE_URL}/domains"
         all_domains=$(api_get "/domains")
         match=$(echo "$all_domains" | jq -r --arg name "$DOMAIN_ID" '.[] | select(.domain == $name)')
         if [[ -z "$match" ]]; then
@@ -141,5 +142,6 @@ else
         DOMAIN_ID=$(echo "$match" | jq -r '.id')
         name=$(echo "$match" | jq -r '.domain')
     fi
+    echo "process_domain $DOMAIN_ID $name"
     process_domain "$DOMAIN_ID" "$name"
 fi
