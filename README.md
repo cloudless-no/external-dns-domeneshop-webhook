@@ -391,7 +391,7 @@ The label `domain` can assume one of the domain names as its value.
 ## Development
 
 The basic development tasks are provided by make. Run `make help` to see the
-available targets.
+available targets. Remember caching data from Domeneshop APIs, and not use DOMAIN_CACHE_TTL=0.
 
 ## Credits
 
