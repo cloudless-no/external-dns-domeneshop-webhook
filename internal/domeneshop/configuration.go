@@ -55,7 +55,7 @@ type Configuration struct {
 	// down.
 	MaxFailCount int `env:"MAX_FAIL_COUNT" default:"-1"`
 	// Domains cache TTL in seconds.
-	DomainCacheTTL int `env:"DOMAIN_CACHE_TTL" default:"0"`
+	DomainCacheTTL int `env:"DOMAIN_CACHE_TTL" default:"3600"`
 	// Enable bulk mode
 	BulkMode bool `env:"BULK_MODE" default:"false"`
 }
